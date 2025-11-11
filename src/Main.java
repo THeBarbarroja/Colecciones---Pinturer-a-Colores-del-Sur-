@@ -9,7 +9,9 @@ public class Main {
 		String telefonoproveedor;
 		String pinturanombre;
 		String pinturacolor;
+		String productobuscar;
 		double pinturaprecio;
+		
 		int opcion = 0;
 		do {
 			System.out.println("1- Agregar proveedor");
@@ -69,9 +71,40 @@ public class Main {
 					}
 			case 3:
 				System.out.println("3- Mostrar proveedores y productos");
+				if(listaProveedor.isEmpty()) {
+					System.out.println("lista de proovedor vacia");
+				}else {
 				
+				for(Proveedor p:listaProveedor) {
+					System.out.println("Proveedor "+p.getNombre()+" telefono: "+p.getTelefono());
+					p.mostrarProductos();
+					
+				}
+				}
 				break;
 			case 4:
+				System.out.println("4- Buscar producto");
+				productobuscar=sc.nextLine();
+				if(listaProveedor.isEmpty()) {
+					System.out.println("sin proveedores registrados");
+				}else {
+					boolean encontrado = false;
+					for(Proveedor p:listaProveedor) {
+						
+					Producto productoentontrado =p.Buscarproducto(productobuscar);
+					if(productoentontrado!=null) {
+						System.out.println("producto encontrado en proveedor "+p.getNombre());
+						productoentontrado.mostrar();
+						encontrado=true;
+						break;
+					}
+						
+					}
+					if(!encontrado) {
+						System.out.println("el Producto "+productobuscar+" no se encontro en ningun proveedor");
+						
+					}
+				}
 				break;
 			case 5:
 				break;

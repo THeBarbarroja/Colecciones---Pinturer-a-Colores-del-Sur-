@@ -67,7 +67,6 @@ public class Main {
 					}else {
 						System.out.println("proveedor no encontrado");
 					}
-						
 					}
 			case 3:
 				System.out.println("3- Mostrar proveedores y productos");
@@ -78,7 +77,6 @@ public class Main {
 				for(Proveedor p:listaProveedor) {
 					System.out.println("Proveedor "+p.getNombre()+" telefono: "+p.getTelefono());
 					p.mostrarProductos();
-					
 				}
 				}
 				break;
@@ -98,15 +96,36 @@ public class Main {
 						encontrado=true;
 						break;
 					}
-						
 					}
 					if(!encontrado) {
 						System.out.println("el Producto "+productobuscar+" no se encontro en ningun proveedor");
-						
 					}
 				}
 				break;
 			case 5:
+				System.out.println("5- Modificar precio");
+				String cambiarPproducto=sc.nextLine();
+				if(listaProveedor.isEmpty()) {
+					System.out.println("sin proveedores registrados");
+				}else {
+					System.out.println("ingrese precio nuevo de producto");
+					double nuevoprecio=sc.nextDouble();
+					sc.nextLine();
+					boolean preciocambiar=false;
+					for(Proveedor p :listaProveedor) {
+						Producto productoentontrado =p.Buscarproducto(cambiarPproducto);
+						if(productoentontrado!=null) {
+							p.Modificarprecio(cambiarPproducto, nuevoprecio);
+							preciocambiar=true;
+							break;
+							
+						}
+					}
+				if(!preciocambiar) {
+					System.out.println("el producto "+cambiarPproducto +"no fue encontrado");
+					
+				}
+				}
 				break;
 			case 6:
 				break;

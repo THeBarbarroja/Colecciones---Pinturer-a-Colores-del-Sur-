@@ -5,6 +5,8 @@ public class Main {
 	public static void main(String[] args) {
 		Scanner sc= new Scanner(System.in);
 		ArrayList<Proveedor>listaProveedor=new ArrayList<>();
+		String nuevoproveedor;
+		String telefonoproveedor;
 		int opcion = 0;
 		do {
 			System.out.println("1- Agregar proveedor");
@@ -19,6 +21,13 @@ public class Main {
 			sc.nextLine();
 			switch(opcion) {
 			case 1:
+				System.out.println("1- Agregar proveedor");
+				System.out.println("ingrese nombre de nuevo proveedor");
+				nuevoproveedor=sc.nextLine();
+				System.out.println("ingrese telefono de nuevo proveedor");
+				telefonoproveedor=sc.nextLine();
+				Proveedor proveedornuevo=new Proveedor(nuevoproveedor,telefonoproveedor);
+				listaProveedor.add(proveedornuevo);
 				break;
 			case 2:
 				break;
@@ -39,5 +48,7 @@ public class Main {
 		}while(opcion!=7);
 		sc.close();
 	}
+
+	
 
 }

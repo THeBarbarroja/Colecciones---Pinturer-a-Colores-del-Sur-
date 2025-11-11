@@ -7,6 +7,9 @@ public class Main {
 		ArrayList<Proveedor>listaProveedor=new ArrayList<>();
 		String nuevoproveedor;
 		String telefonoproveedor;
+		String pinturanombre;
+		String pinturacolor;
+		double pinturaprecio;
 		int opcion = 0;
 		do {
 			System.out.println("1- Agregar proveedor");
@@ -30,8 +33,43 @@ public class Main {
 				listaProveedor.add(proveedornuevo);
 				break;
 			case 2:
-				break;
+				System.out.println("2- Agregar producto a un proveedor");
+				if(listaProveedor.isEmpty()) {
+					System.out.println("lista de proveedores esta vacia");
+				}else {
+					for(Proveedor p :listaProveedor) {
+						System.out.println("Lista de proveedores");
+						System.out.println("nombre: "+p.getNombre());
+					}
+					System.out.println("ingrese nombre de proveedor para agregar un producto");
+					String nombreproductonuevo=sc.nextLine();
+					Proveedor proveedorentontrado=null;
+					for(Proveedor pbuscar:listaProveedor) {
+						if(pbuscar.getNombre().equalsIgnoreCase(nombreproductonuevo)){
+							proveedorentontrado=pbuscar;
+							break;	
+						}
+					}
+					if(proveedorentontrado!=null) {
+						System.out.println("proveedor "+proveedorentontrado.getNombre()+" encontrado");
+						System.out.println("ingrese nombre de pintura");
+						pinturanombre=sc.nextLine();
+						System.out.println("ingrese color de pintura");
+						pinturacolor=sc.nextLine();
+						System.out.println("ingrese precio de pintura");
+						pinturaprecio=sc.nextDouble();
+						sc.nextLine();
+						Producto productonuevo = new Producto(pinturanombre,pinturacolor,pinturaprecio);
+						proveedorentontrado.agregarProducto(productonuevo);
+						System.out.println("producto "+pinturanombre+ " agregado");
+					}else {
+						System.out.println("proveedor no encontrado");
+					}
+						
+					}
 			case 3:
+				System.out.println("3- Mostrar proveedores y productos");
+				
 				break;
 			case 4:
 				break;
@@ -43,12 +81,12 @@ public class Main {
 				break;
 			default:
 				System.out.println("error. seleccione una de las 7 opciones");
-				break;
-			}
-		}while(opcion!=7);
-		sc.close();
+				}
+			}while(opcion!=7);
+		}
+		
 	}
 
 	
 
-}
+

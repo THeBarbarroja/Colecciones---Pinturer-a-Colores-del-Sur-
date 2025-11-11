@@ -128,8 +128,30 @@ public class Main {
 				}
 				break;
 			case 6:
+				System.out.println("6- Eliminar producto");
+				String eliminarProducto=sc.nextLine();
+				if(listaProveedor.isEmpty()) {
+					System.out.println("sin proveedores registrados. no se puede eliminar el producto");
+				}else {
+					boolean productoeliminado=false;
+					for(Proveedor p :listaProveedor) {
+						Producto productoaeliminar =p.Buscarproducto(eliminarProducto);
+						if(productoaeliminar!=null) {
+							p.Eliminarproducto(eliminarProducto);
+							productoeliminado=true;
+							break;
+							
+						}
+					}
+					if(!productoeliminado) {
+						System.out.println("el producto "+eliminarProducto +"no fue encontrado");
+						
+					}
+					}
 				break;
+				
 			case 7:
+				System.out.println("saliendo de programa");
 				break;
 			default:
 				System.out.println("error. seleccione una de las 7 opciones");
